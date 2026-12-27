@@ -750,12 +750,12 @@
     "nodeReRegistrationTimeout" : -1,
     "protocolMappers" : [ {
       "id" : "0f6c9d52-6f3e-4b57-8f0e-8f0f3a1c6b2d",
-      "name" : "Android audience",
+      "name" : "AND audience",
       "protocol" : "openid-connect",
       "protocolMapper" : "oidc-audience-mapper",
       "consentRequired" : false,
       "config" : {
-        "included.client.audience" : "Android",
+        "included.client.audience" : "AND",
         "access.token.claim" : "true",
         "id.token.claim" : "false",
         "introspection.token.claim" : "true"
