@@ -5,13 +5,13 @@
   "defaultSignatureAlgorithm" : "RS256",
   "revokeRefreshToken" : false,
   "refreshTokenMaxReuse" : 0,
-  "accessTokenLifespan" : 300,
+  "accessTokenLifespan" : 600,
   "accessTokenLifespanForImplicitFlow" : 900,
   "ssoSessionIdleTimeout" : 1800,
   "ssoSessionMaxLifespan" : 36000,
   "ssoSessionIdleTimeoutRememberMe" : 0,
   "ssoSessionMaxLifespanRememberMe" : 0,
-  "offlineSessionIdleTimeout" : 2592000,
+  "offlineSessionIdleTimeout" : 31536000,
   "offlineSessionMaxLifespanEnabled" : false,
   "offlineSessionMaxLifespan" : 5184000,
   "clientSessionIdleTimeout" : 0,
@@ -403,7 +403,7 @@
         "containerId" : "43b91d0d-7397-4eaa-8886-4a8703156a61",
         "attributes" : { }
       } ],
-      "Android" : [ {
+      "AND" : [ {
         "id" : "60ff8965-8c88-435a-8bf0-8bb43e46a7d0",
         "name" : "User",
         "description" : "",
@@ -457,6 +457,7 @@
   "webAuthnPolicyPasswordlessAvoidSameAuthenticatorRegister" : false,
   "webAuthnPolicyPasswordlessAcceptableAaguids" : [ ],
   "webAuthnPolicyPasswordlessExtraOrigins" : [ ],
+  "webAuthnPolicyPasswordlessPasskeysEnabled" : true,
   "users" : [ {
     "id" : "b4febc67-a0d7-416b-a383-27cd83266d83",
     "username" : "appadmin@behzadian.com",
@@ -503,7 +504,7 @@
     "requiredActions" : [ ],
     "realmRoles" : [ "default-roles-pax" ],
     "clientRoles" : {
-      "Android" : [ "User" ]
+      "AND" : [ "User" ]
     },
     "notBefore" : 0,
     "groups" : [ ]
@@ -714,7 +715,7 @@
     "optionalClientScopes" : [ "address", "phone", "offline_access", "microprofile-jwt" ]
   }, {
     "id" : "6cb4025c-3b3c-4d26-a70b-fe8ce94115e5",
-    "clientId" : "Android",
+    "clientId" : "AND",
     "name" : "",
     "description" : "",
     "rootUrl" : "",
@@ -724,7 +725,7 @@
     "enabled" : true,
     "alwaysDisplayInConsole" : false,
     "clientAuthenticatorType" : "client-secret",
-    "redirectUris" : [ "payamax://auth/login" ],
+    "redirectUris" : [ "payamax://auth/login", "payamaks://auth/login", "pax://auth/login" ],
     "webOrigins" : [ ],
     "notBefore" : 0,
     "bearerOnly" : false,
