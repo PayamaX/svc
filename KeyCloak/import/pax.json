@@ -662,7 +662,7 @@
     "enabled" : true,
     "alwaysDisplayInConsole" : false,
     "clientAuthenticatorType" : "client-secret",
-    "redirectUris" : [ "payamax://auth/login" ],
+    "redirectUris" : [ "payamax://auth/login", "payamaks://auth/login", "pax://auth/login" ],
     "webOrigins" : [ ],
     "notBefore" : 0,
     "bearerOnly" : false,
