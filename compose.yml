@@ -147,6 +147,9 @@ services:
     container_name: pax__svc__kc_eg
     hostname: kc
     restart: always
+    volumes:
+      # Social login credentials. KeyCloak/secret-entry.sh lists the files. May be empty.
+      - ./.secrets/idp:/run/idp:ro
     ports:
       - "18183:8080"
     depends_on:
