@@ -394,6 +394,15 @@
         "containerId" : "dbe0d8d3-5c2e-4e19-9d95-5145f01cf7e5",
         "attributes" : { }
       } ],
+      "AMP" : [ {
+        "id" : "51410563-e76c-4ce9-a982-ab750773a913",
+        "name" : "ADMIN",
+        "description" : "",
+        "composite" : false,
+        "clientRole" : true,
+        "containerId" : "43b91d0d-7397-4eaa-8886-4a8703156a61",
+        "attributes" : { }
+      } ],
       "Android" : [ {
         "id" : "60ff8965-8c88-435a-8bf0-8bb43e46a7d0",
         "name" : "User",
@@ -469,6 +478,7 @@
     "realmRoles" : [ "default-roles-pax" ],
     "clientRoles" : {
       "AMN" : [ "ADMIN" ],
+      "AMP" : [ "ADMIN" ],
       "SwaggerUI" : [ "ADMIN" ]
     },
     "notBefore" : 0,
@@ -648,6 +658,58 @@
     },
     "fullScopeAllowed" : true,
     "nodeReRegistrationTimeout" : -1,
+    "defaultClientScopes" : [ "web-origins", "acr", "roles", "profile", "basic", "email" ],
+    "optionalClientScopes" : [ "address", "phone", "offline_access", "microprofile-jwt" ]
+  }, {
+    "id" : "43b91d0d-7397-4eaa-8886-4a8703156a61",
+    "clientId" : "AMP",
+    "name" : "",
+    "description" : "",
+    "rootUrl" : "",
+    "adminUrl" : "",
+    "baseUrl" : "",
+    "surrogateAuthRequired" : false,
+    "enabled" : true,
+    "alwaysDisplayInConsole" : false,
+    "clientAuthenticatorType" : "client-secret",
+    "redirectUris" : [ "payamax://auth/login" ],
+    "webOrigins" : [ ],
+    "notBefore" : 0,
+    "bearerOnly" : false,
+    "consentRequired" : false,
+    "standardFlowEnabled" : true,
+    "implicitFlowEnabled" : false,
+    "directAccessGrantsEnabled" : false,
+    "serviceAccountsEnabled" : false,
+    "publicClient" : true,
+    "frontchannelLogout" : true,
+    "protocol" : "openid-connect",
+    "attributes" : {
+      "realm_client" : "false",
+      "oidc.ciba.grant.enabled" : "false",
+      "backchannel.logout.session.required" : "true",
+      "pkce.code.challenge.method" : "S256",
+      "oauth2.device.authorization.grant.enabled" : "false",
+      "backchannel.logout.revoke.offline.tokens" : "false"
+    },
+    "authenticationFlowBindingOverrides" : {
+      "browser" : "d962eba7-58ad-4197-8305-280105ade2af"
+    },
+    "fullScopeAllowed" : false,
+    "nodeReRegistrationTimeout" : -1,
+    "protocolMappers" : [ {
+      "id" : "27af5059-4460-4c3d-a3ba-dbd1cbe48b11",
+      "name" : "AMP audience",
+      "protocol" : "openid-connect",
+      "protocolMapper" : "oidc-audience-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "included.client.audience" : "AMP",
+        "id.token.claim" : "false",
+        "access.token.claim" : "true",
+        "introspection.token.claim" : "true"
+      }
+    } ],
     "defaultClientScopes" : [ "web-origins", "acr", "roles", "profile", "basic", "email" ],
     "optionalClientScopes" : [ "address", "phone", "offline_access", "microprofile-jwt" ]
   }, {
@@ -1864,6 +1926,117 @@
       "userSetupAllowed" : false
     } ]
   }, {
+    "id" : "d962eba7-58ad-4197-8305-280105ade2af",
+    "alias" : "amp browser",
+    "description" : "Browser login for the AMP client, limited to its ADMIN role",
+    "providerId" : "basic-flow",
+    "topLevel" : true,
+    "builtIn" : false,
+    "authenticationExecutions" : [ {
+      "authenticatorFlow" : true,
+      "requirement" : "REQUIRED",
+      "priority" : 10,
+      "autheticatorFlow" : true,
+      "flowAlias" : "amp browser - Sign in",
+      "userSetupAllowed" : false
+    }, {
+      "authenticatorFlow" : true,
+      "requirement" : "CONDITIONAL",
+      "priority" : 20,
+      "autheticatorFlow" : true,
+      "flowAlias" : "amp browser - Only admins",
+      "userSetupAllowed" : false
+    } ]
+  }, {
+    "id" : "c5a5e557-1f84-4e86-8010-141e35ddb889",
+    "alias" : "amp browser - Sign in",
+    "description" : "Existing session or login form. The role check runs after either one.",
+    "providerId" : "basic-flow",
+    "topLevel" : false,
+    "builtIn" : false,
+    "authenticationExecutions" : [ {
+      "authenticator" : "auth-cookie",
+      "authenticatorFlow" : false,
+      "requirement" : "ALTERNATIVE",
+      "priority" : 10,
+      "autheticatorFlow" : false,
+      "userSetupAllowed" : false
+    }, {
+      "authenticatorFlow" : true,
+      "requirement" : "ALTERNATIVE",
+      "priority" : 20,
+      "autheticatorFlow" : true,
+      "flowAlias" : "amp browser - Login form",
+      "userSetupAllowed" : false
+    } ]
+  }, {
+    "id" : "1c6de1a7-ce1a-459b-939f-4963090d9cad",
+    "alias" : "amp browser - Login form",
+    "description" : "Username, password and OTP",
+    "providerId" : "basic-flow",
+    "topLevel" : false,
+    "builtIn" : false,
+    "authenticationExecutions" : [ {
+      "authenticator" : "auth-username-password-form",
+      "authenticatorFlow" : false,
+      "requirement" : "REQUIRED",
+      "priority" : 10,
+      "autheticatorFlow" : false,
+      "userSetupAllowed" : false
+    }, {
+      "authenticatorFlow" : true,
+      "requirement" : "CONDITIONAL",
+      "priority" : 20,
+      "autheticatorFlow" : true,
+      "flowAlias" : "amp browser - Conditional OTP",
+      "userSetupAllowed" : false
+    } ]
+  }, {
+    "id" : "54363a27-d507-4895-8034-a32fe9645f17",
+    "alias" : "amp browser - Conditional OTP",
+    "description" : "Flow to determine if the OTP is required for the authentication",
+    "providerId" : "basic-flow",
+    "topLevel" : false,
+    "builtIn" : false,
+    "authenticationExecutions" : [ {
+      "authenticator" : "conditional-user-configured",
+      "authenticatorFlow" : false,
+      "requirement" : "REQUIRED",
+      "priority" : 10,
+      "autheticatorFlow" : false,
+      "userSetupAllowed" : false
+    }, {
+      "authenticator" : "auth-otp-form",
+      "authenticatorFlow" : false,
+      "requirement" : "REQUIRED",
+      "priority" : 20,
+      "autheticatorFlow" : false,
+      "userSetupAllowed" : false
+    } ]
+  }, {
+    "id" : "6fefac92-61a5-483a-8463-1b1240f7c86f",
+    "alias" : "amp browser - Only admins",
+    "description" : "Denies users who do not have the ADMIN role of the AMP client",
+    "providerId" : "basic-flow",
+    "topLevel" : false,
+    "builtIn" : false,
+    "authenticationExecutions" : [ {
+      "authenticatorConfig" : "amp browser - not an admin",
+      "authenticator" : "conditional-user-role",
+      "authenticatorFlow" : false,
+      "requirement" : "REQUIRED",
+      "priority" : 10,
+      "autheticatorFlow" : false,
+      "userSetupAllowed" : false
+    }, {
+      "authenticator" : "deny-access-authenticator",
+      "authenticatorFlow" : false,
+      "requirement" : "REQUIRED",
+      "priority" : 20,
+      "autheticatorFlow" : false,
+      "userSetupAllowed" : false
+    } ]
+  }, {
     "id" : "8c0b03ef-7f02-4c16-a7c9-896dffd91da7",
     "alias" : "Account verification options",
     "description" : "Method with which to verity the existing account",
@@ -2353,6 +2526,13 @@
     "alias" : "amn direct grant - not an admin",
     "config" : {
       "condUserRole" : "AMN.ADMIN",
+      "negate" : "true"
+    }
+  }, {
+    "id" : "85bc7a5d-c9db-4978-a565-3b1d3f724915",
+    "alias" : "amp browser - not an admin",
+    "config" : {
+      "condUserRole" : "AMP.ADMIN",
       "negate" : "true"
     }
   }, {
