@@ -131,6 +131,9 @@ services:
     restart: always
     ports:
       - "17103:8080"
+    volumes:
+      # Social login credentials. KeyCloak/secret-entry.sh lists the files. May be empty.
+      - ./.secrets/idp:/run/idp:ro
     secrets:
       - pg_kc_owner_password
       - kc_admin_password

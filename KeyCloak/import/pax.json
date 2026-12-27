@@ -53,7 +53,7 @@
       "description" : "${role_default-roles}",
       "composite" : true,
       "composites" : {
-        "realm" : [ "offline_access", "uma_authorization" ],
+        "realm" : [ "offline_access", "uma_authorization", "USER" ],
         "client" : {
           "account" : [ "manage-account", "view-profile" ]
         }
@@ -73,6 +73,14 @@
       "id" : "152c6977-751e-4d10-a65a-f1f35e554c2c",
       "name" : "uma_authorization",
       "description" : "${role_uma_authorization}",
+      "composite" : false,
+      "clientRole" : false,
+      "containerId" : "53846bde-9ddc-4e3d-84c1-9972b503f554",
+      "attributes" : { }
+    }, {
+      "id" : "5b0c2f0e-6f0a-4f3b-9d55-2f1c7f6a3e84",
+      "name" : "USER",
+      "description" : "Every registered user. Required by the public API endpoints.",
       "composite" : false,
       "clientRole" : false,
       "containerId" : "53846bde-9ddc-4e3d-84c1-9972b503f554",
@@ -613,8 +621,8 @@
     "enabled" : true,
     "alwaysDisplayInConsole" : false,
     "clientAuthenticatorType" : "client-secret",
-    "redirectUris" : [ "https://macad.gymbo.ir/*", "http://localhost:18792/*", "https://winad.gymbo.ir/*", "http://localhost:18292/*", "http://localhost:18602/*", "http://localhost:18592/*", "http://localhost:18802/*", "http://localhost:18992/*", "http://localhost:18402/*", "http://localhost:5182/*", "http://localhost:18702/*", "http://localhost:18692/*", "http://localhost:18202/*", "http://localhost:18192/*", "http://localhost:18492/*", "http://localhost:18902/*", "http://localhost:18392/*", "http://localhost:18502/*", "http://localhost:18892/*", "http://localhost:18302/*", "http://localhost:18102/*", "https://admin.pax.no1.ir:1443/*" ],
-    "webOrigins" : [ "http://localhost:18902", "http://localhost:18802", "http://localhost:18702", "http://localhost:18602", "https://winad.gymbo.ir", "http://localhost:18102", "http://localhost:18992", "http://localhost:18892", "http://localhost:18792", "http://localhost:19100", "http://localhost:18502", "http://localhost:18402", "http://localhost:18302", "http://localhost:18202", "http://localhost:18292", "http://localhost:18192", "http://localhost:5182", "http://localhost:18692", "http://localhost:18592", "http://localhost:18492", "http://localhost:18392", "https://admin.pax.no1.ir:1443", "https://macad.gymbo.ir" ],
+    "redirectUris" : [ "https://paxmacamn.n01.ir/*", "https://macad.gymbo.ir/*", "http://localhost:18792/*", "https://winad.gymbo.ir/*", "http://localhost:18292/*", "http://localhost:18602/*", "http://localhost:18592/*", "http://localhost:18802/*", "http://localhost:18992/*", "http://localhost:18402/*", "http://localhost:5182/*", "http://localhost:18702/*", "http://localhost:18692/*", "http://localhost:18202/*", "http://localhost:18192/*", "http://localhost:18492/*", "http://localhost:18902/*", "http://localhost:18392/*", "http://localhost:18502/*", "http://localhost:18892/*", "http://localhost:18302/*", "http://localhost:18102/*", "https://admin.pax.no1.ir:1443/*" ],
+    "webOrigins" : [ "http://localhost:18902", "http://localhost:18802", "http://localhost:18702", "http://localhost:18602", "https://winad.gymbo.ir", "http://localhost:18102", "http://localhost:18992", "http://localhost:18892", "http://localhost:18792", "http://localhost:19100", "http://localhost:18502", "http://localhost:18402", "http://localhost:18302", "http://localhost:18202", "http://localhost:18292", "http://localhost:18192", "http://localhost:5182", "http://localhost:18692", "http://localhost:18592", "http://localhost:18492", "http://localhost:18392", "https://admin.pax.no1.ir:1443", "https://macad.gymbo.ir", "https://paxmacamn.n01.ir" ],
     "notBefore" : 0,
     "bearerOnly" : false,
     "consentRequired" : false,
@@ -677,6 +685,19 @@
     "authenticationFlowBindingOverrides" : { },
     "fullScopeAllowed" : true,
     "nodeReRegistrationTimeout" : -1,
+    "protocolMappers" : [ {
+      "id" : "0f6c9d52-6f3e-4b57-8f0e-8f0f3a1c6b2d",
+      "name" : "Android audience",
+      "protocol" : "openid-connect",
+      "protocolMapper" : "oidc-audience-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "included.client.audience" : "Android",
+        "access.token.claim" : "true",
+        "id.token.claim" : "false",
+        "introspection.token.claim" : "true"
+      }
+    } ],
     "defaultClientScopes" : [ "web-origins", "acr", "roles", "profile", "basic", "email" ],
     "optionalClientScopes" : [ "address", "phone", "offline_access", "microprofile-jwt" ]
   }, {
@@ -802,8 +823,8 @@
     "enabled" : true,
     "alwaysDisplayInConsole" : false,
     "clientAuthenticatorType" : "client-secret",
-    "redirectUris" : [ "http://localhost:18800/*", "http://localhost:18790/*", "http://localhost:18300/*", "https://winapi.gymbo.ir/*", "http://localhost:18290/*", "http://localhost:18600/*", "http://localhost:18590/*", "http://localhost:18990/*", "https://api.pax.no1.ir:1443/*", "https://macapi.gymbo.ir/*", "http://localhost:8080/*", "http://localhost:18690/*", "http://localhost:18200/*", "http://localhost:18400/*", "http://localhost:18900/*", "http://localhost:18390/*", "http://localhost:18700/*", "http://localhost:18190/*", "http://localhost:18500/*", "http://localhost:18490/*", "http://localhost:18100/*", "http://localhost:18890/*" ],
-    "webOrigins" : [ "http://localhost:18900", "http://localhost:18800", "http://localhost:18300", "http://localhost:18200", "http://localhost:18100", "https://winapi.gymbo.ir", "http://localhost:18990", "http://localhost:18700", "https://api.pax.no1.ir:1443", "http://localhost:18600", "http://localhost:18500", "http://localhost:18400", "http://localhost:18490", "http://localhost:18390", "http://localhost:18290", "http://localhost:18190", "http://localhost:18890", "http://localhost:8080", "http://localhost:18790", "http://localhost:18690", "http://localhost:18590", "https://macapi.gymbo.ir" ],
+    "redirectUris" : [ "http://localhost:18800/*", "http://localhost:18790/*", "http://localhost:18300/*", "https://winapi.gymbo.ir/*", "http://localhost:18290/*", "http://localhost:18600/*", "http://localhost:18590/*", "http://localhost:18990/*", "https://api.pax.no1.ir:1443/*", "https://paxmacapi.n01.ir/*", "https://macapi.gymbo.ir/*", "http://localhost:8080/*", "http://localhost:18690/*", "http://localhost:18200/*", "http://localhost:18400/*", "http://localhost:18900/*", "http://localhost:18390/*", "http://localhost:18700/*", "http://localhost:18190/*", "http://localhost:18500/*", "http://localhost:18490/*", "http://localhost:18100/*", "http://localhost:18890/*" ],
+    "webOrigins" : [ "http://localhost:18900", "http://localhost:18800", "http://localhost:18300", "http://localhost:18200", "http://localhost:18100", "https://winapi.gymbo.ir", "http://localhost:18990", "http://localhost:18700", "https://api.pax.no1.ir:1443", "http://localhost:18600", "http://localhost:18500", "http://localhost:18400", "http://localhost:18490", "http://localhost:18390", "http://localhost:18290", "http://localhost:18190", "http://localhost:18890", "http://localhost:8080", "http://localhost:18790", "http://localhost:18690", "http://localhost:18590", "https://macapi.gymbo.ir", "https://paxmacapi.n01.ir" ],
     "notBefore" : 0,
     "bearerOnly" : false,
     "consentRequired" : false,
@@ -1460,7 +1481,35 @@
   "enabledEventTypes" : [ ],
   "adminEventsEnabled" : false,
   "adminEventsDetailsEnabled" : false,
-  "identityProviders" : [ ],
+  "identityProviders" : [ {
+    "alias" : "google",
+    "providerId" : "google",
+    "enabled" : "${PAX_GOOGLE_ENABLED}",
+    "trustEmail" : true,
+    "storeToken" : false,
+    "addReadTokenRoleOnCreate" : false,
+    "linkOnly" : false,
+    "firstBrokerLoginFlowAlias" : "first broker login",
+    "config" : {
+      "clientId" : "${PAX_GOOGLE_CLIENT_ID}",
+      "clientSecret" : "${vault.google-client-secret}",
+      "syncMode" : "IMPORT"
+    }
+  }, {
+    "alias" : "facebook",
+    "providerId" : "facebook",
+    "enabled" : "${PAX_FACEBOOK_ENABLED}",
+    "trustEmail" : false,
+    "storeToken" : false,
+    "addReadTokenRoleOnCreate" : false,
+    "linkOnly" : false,
+    "firstBrokerLoginFlowAlias" : "first broker login",
+    "config" : {
+      "clientId" : "${PAX_FACEBOOK_CLIENT_ID}",
+      "clientSecret" : "${vault.facebook-client-secret}",
+      "syncMode" : "IMPORT"
+    }
+  } ],
   "identityProviderMappers" : [ ],
   "components" : {
     "org.keycloak.services.clientregistration.policy.ClientRegistrationPolicy" : [ {

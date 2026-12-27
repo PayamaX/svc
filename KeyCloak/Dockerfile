@@ -16,6 +16,9 @@ ENV KC_HTTP_MANAGEMENT_HEALTH_ENABLED=false
 ENV KC_BOOTSTRAP_ADMIN_USERNAME=admin
 ENV KC_HTTP_ENABLED=true
 ENV KC_PROXY_HEADERS=xforwarded
+# secret-entry.sh fills this directory. The realm refers to it as ${vault.<name>}.
+ENV KC_VAULT=file
+ENV KC_VAULT_DIR=/opt/keycloak/data/vault
 
 
 ENTRYPOINT ["/bin/sh", "/opt/keycloak/secret-entry.sh"]
