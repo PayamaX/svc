@@ -94,7 +94,7 @@
         "composite" : true,
         "composites" : {
           "client" : {
-            "realm-management" : [ "realm-admin" ]
+            "realm-management" : [ "view-users" ]
           }
         },
         "clientRole" : true,
@@ -659,7 +659,7 @@
     },
     "fullScopeAllowed" : true,
     "nodeReRegistrationTimeout" : -1,
-    "defaultClientScopes" : [ "web-origins", "acr", "roles", "profile", "basic", "email" ],
+    "defaultClientScopes" : [ "web-origins", "acr", "kc-admin-api", "roles", "profile", "basic", "email" ],
     "optionalClientScopes" : [ "address", "phone", "offline_access", "microprofile-jwt" ]
   }, {
     "id" : "43b91d0d-7397-4eaa-8886-4a8703156a61",
